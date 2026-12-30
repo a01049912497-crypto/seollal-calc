@@ -14,15 +14,15 @@
 
 ```
 web-tools/seollal-calc/
-├── index.html              ← 페이지 본체 (SEO·OG 메타, JSON-LD, GA4, 정적 마크업)
-├── styles.css              ← 모던 한지 #F8F5EE · 먹색 #1C222D · 주홍 #8F2D27 · 딥 포레스트 #235D4B, 모바일 390px 우선
+├── index.html              ← 페이지 본체 (SEO·OG 메타, JSON-LD WebApplication+FAQPage, GA4, 정적 마크업, #guide SEO 본문)
+├── styles.css              ← 모던 한지 #F8F5EE · 먹색 #1C222D · 주홍 #8F2D27 · 딥 포레스트 #235D4B, 모바일 390px 우선 + 가이드/비교표/FAQ 스타일
 ├── data.js                 ← 품목·가격·인원 배수·모드·선물 등급·메타 (가격은 이 파일만 고치면 됨)
 ├── links.js                ← 쿠팡 파트너스 링크 28개(품목 25 + 선물 3) 전부 분리 — 단축 URL 10개 적용, 나머지 18개는 검색 URL
 ├── app.js                  ← 계산 로직(순수 함수, Node에서도 require) + UI 바인딩
 ├── tests/unit.test.js      ← Node 단위 테스트 101건 (외부 의존성 0)
-├── tests/run_tests.py      ← node 테스트 호출 + Playwright UI·레이아웃 테스트 70건 + 스크린샷 재생성
+├── tests/run_tests.py      ← node 테스트 호출 + Playwright UI·레이아웃 테스트 75건 + 스크린샷 재생성
 ├── tests/last-run.txt      ← 마지막 실행 로그
-├── screenshots/            ← desktop-1280-top.png · mobile-390-top.png · mobile-390-checklist.png
+├── screenshots/            ← desktop-1280-top.png · desktop-1280-guide.png · mobile-390-top.png · mobile-390-checklist.png · mobile-390-guide.png
 ├── robots.txt / sitemap.xml / .nojekyll / README.md
 ```
 
@@ -36,13 +36,13 @@ python3 -m http.server 8080          # http://127.0.0.1:8080/index.html
 /workspace/.local/lib/python3.12/site-packages/nodejs/bin/node tests/unit.test.js
 #    node가 PATH에 있으면: node tests/unit.test.js
 
-# 2) Playwright UI 검증 (70건 = node 1건 포함) + 스크린샷 3장 재생성
+# 2) Playwright UI 검증 (75건 = node 1건 포함) + 스크린샷 5장 재생성
 LD_LIBRARY_PATH=/workspace/.pw_deps/usr/lib/x86_64-linux-gnu \
 PLAYWRIGHT_BROWSERS_PATH=/workspace/.pw_browsers \
 python3 tests/run_tests.py
 ```
 
-최근 실행 결과: **Node 단위 테스트 101개 통과 / 0개 실패**, **Playwright 70개 통과 / 0개 실패**,
+최근 실행 결과: **Node 단위 테스트 101개 통과 / 0개 실패**, **Playwright 75개 통과 / 0개 실패**,
 전체 콘솔 오류 0건, 페이지 오류 0건, 모바일 390px·데스크톱 1280px 가로 넘침 0px.
 
 ## 데이터 — aT 2026년 설 차례상 차림비용 조사 (2026-02-06 기준)
@@ -123,7 +123,8 @@ python3 tests/run_tests.py
 - **쿠팡 다이나믹 배너**: 결과·체크리스트·선물·팁 아래 `.partner-banner`에 1개 인스턴스(`id 1072991`, `trackingCode AF3423654`, 320×140 carousel).
 - **절약 팁**: 2027 설 전통시장 온누리상품권 환급(잠정 — aT 용역 공고 2026-12-17: 2027-02-01~05, 750개소 잠정, 최대 30%, 농축산물·수산물 각 1만/2만 원 구간) · 디지털 온누리상품권 2027년 개편(구매 5% + 명절 환급 10% → 최대 15%, 중기부 2026-12-23) · 품목별 싼 곳 14 대 10 · 설날 2/7·연휴 2/6~2/9.
 - **모바일 390px**: 첫 화면에 히어로 + 버튼 3줄 + 하단 미니바(예상 총액·결과 보기)가 모두 들어오고, 결과 카드가 화면 위쪽에 들어오면 미니바가 사라진다. 데스크톱 1280px은 선택(왼쪽 440px)·결과(오른쪽) 2단.
-- SEO: title·description·keywords·og·twitter·canonical(`https://a01049912497-crypto.github.io/seollal-calc/`)·JSON-LD(`WebApplication`, 무료)·파비콘(SVG data URI)·Google/Naver 소유권 확인 메타. `og:image`는 1200×630 커버를 올린 뒤 넣는다.
+- SEO: title·description·keywords·og·twitter·canonical(`https://a01049912497-crypto.github.io/seollal-calc/`)·JSON-LD(`WebApplication` + `FAQPage` 5문항)·파비콘(SVG data URI)·Google/Naver 소유권 확인 메타. `og:image`는 1200×630 커버를 올린 뒤 넣는다.
+- **2027 설 차례상 가이드 (`#guide`, 계산기·체크리스트 바로 아래)**: 계산 기준 · 전통시장 vs 대형마트 품목 비교표(8줄+합계) · 활전복 선물세트 미수별 무게표(8/10/12/15/20미 → 약 125/100/83/67/50g) · FAQ 5개(`<details>`, 답 접힘) · 공식 출처 8개(aT·KAMIS·국립수산과학원·수산물안전정보서비스·해양수산부·성균관·우주항공청·인터넷우체국). 본문 1,798자(공백 제외 1,393자), FAQPage JSON-LD 문구는 화면 FAQ와 일치. 표는 390px에서도 넘침 없이 들어간다.
 
 ## links.js — 쿠팡 파트너스 단축 URL로 바꾸기 (1분)
 
@@ -159,6 +160,6 @@ python3 tests/run_tests.py
 ## 해마다 갱신하는 법
 
 - `data.js`: `items`(단가), `meta.survey`(조사일·공식 합계), `meta.seollal`(설날·연휴), `meta.disclosureDate`.
-- `index.html`: `<title>`·description·힌트 문구의 연도 표기, 푸터 기준일.
+- `index.html`: `<title>`·description·힌트 문구의 연도 표기, 푸터 기준일, `#guide` 본문과 FAQPage JSON-LD의 날짜·금액·택배 마감 문구.
 - `app.js`: `SEOLLAL_TIME = new Date(2027, 1, 7)`.
 - `tests/unit.test.js`·`tests/run_tests.py`: 합계 기대값·D-Day 기대 날짜.
