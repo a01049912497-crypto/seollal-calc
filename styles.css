@@ -1212,6 +1212,17 @@ a { color: inherit; }
 .partner-banner { display: flex; justify-content: center; align-items: center; min-height: 140px; max-width: 100%; overflow: hidden; }
 .partner-banner iframe { max-width: 100%; border: 0; }
 
+/* 공정위 대가성 고지 — 다이나믹 배너 바로 아래에 항상 붙는 문구 */
+.partner-banner-note {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted, #66798A);
+}
+
 /* ---------- 다른 계산기 ---------- */
 .cross-nav { margin-top: 14px; }
 @media (min-width: 900px) { .cross-nav { margin-top: 20px; } }

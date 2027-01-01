@@ -20,7 +20,7 @@ web-tools/seollal-calc/
 ├── links.js                ← 쿠팡 파트너스 링크 28개(품목 25 + 선물 3) 전부 분리 — 단축 URL 10개 적용, 나머지 18개는 검색 URL
 ├── app.js                  ← 계산 로직(순수 함수, Node에서도 require) + UI 바인딩
 ├── tests/unit.test.js      ← Node 단위 테스트 101건 (외부 의존성 0)
-├── tests/run_tests.py      ← node 테스트 호출 + Playwright UI·레이아웃 테스트 75건 + 스크린샷 재생성
+├── tests/run_tests.py      ← node 테스트 호출 + Playwright UI·레이아웃 테스트 76건 + 스크린샷 재생성
 ├── tests/last-run.txt      ← 마지막 실행 로그
 ├── screenshots/            ← desktop-1280-top.png · desktop-1280-guide.png · mobile-390-top.png · mobile-390-checklist.png · mobile-390-guide.png
 ├── robots.txt / sitemap.xml / .nojekyll / README.md
@@ -42,7 +42,7 @@ PLAYWRIGHT_BROWSERS_PATH=/workspace/.pw_browsers \
 python3 tests/run_tests.py
 ```
 
-최근 실행 결과: **Node 단위 테스트 101개 통과 / 0개 실패**, **Playwright 75개 통과 / 0개 실패**,
+최근 실행 결과: **Node 단위 테스트 101개 통과 / 0개 실패**, **Playwright 76개 통과 / 0개 실패**,
 전체 콘솔 오류 0건, 페이지 오류 0건, 모바일 390px·데스크톱 1280px 가로 넘침 0px.
 
 ## 데이터 — aT 2026년 설 차례상 차림비용 조사 (2026-02-06 기준)
@@ -120,7 +120,7 @@ python3 tests/run_tests.py
 - **localStorage 자동 저장**: 키 `seollal-calc-v1` — 인원·모드·구매처·선물 등급·세트 수·체크 상태·단가 수정값. 새로고침 후 복원, 값이 깨져 있으면 `normalizeState`가 버린다. 모드를 바꾸면 체크리스트는 그 모드 기본값으로 돌아간다.
 - **명절 선물세트 3카드(광고)**: 3만 원 이하 실속 / 5만 원대 무난 / 10만 원 이상 부모님용. `쿠팡 최저가 보기 →`(`data-partner="gift:low|mid|high"`) + `이 예산으로 계산에 넣기`(누르면 푸짐하게 모드 + 그 등급으로 바꾸고 결과로 스크롤).
 - **쿠팡 파트너스 대가성 고지**: 페이지 최상단 `.partner-disclosure`(앰버 톤) — "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
-- **쿠팡 다이나믹 배너**: 결과·체크리스트·선물·팁 아래 `.partner-banner`에 1개 인스턴스(`id 1072991`, `trackingCode AF3423654`, 320×140 carousel).
+- **쿠팡 다이나믹 배너**: 결과 카드(`.layout`) 바로 아래·체크리스트·`#guide` 위 `.banner-card`의 `.partner-banner`에 1개 인스턴스(`id 1072991`, `trackingCode AF3423654`, 320×140 carousel). 2027-01-01 맨 하단에서 결과 바로 아래로 이동했고, 배너 바로 아래 `.partner-banner-note`로 공정위 대가성 고지 문구를 항상 붙여 둔다(최상단 `.partner-disclosure` 바도 그대로).
 - **절약 팁**: 2027 설 전통시장 온누리상품권 환급(잠정 — aT 용역 공고 2026-12-17: 2027-02-01~05, 750개소 잠정, 최대 30%, 농축산물·수산물 각 1만/2만 원 구간) · 디지털 온누리상품권 2027년 개편(구매 5% + 명절 환급 10% → 최대 15%, 중기부 2026-12-23) · 품목별 싼 곳 14 대 10 · 설날 2/7·연휴 2/6~2/9.
 - **모바일 390px**: 첫 화면에 히어로 + 버튼 3줄 + 하단 미니바(예상 총액·결과 보기)가 모두 들어오고, 결과 카드가 화면 위쪽에 들어오면 미니바가 사라진다. 데스크톱 1280px은 선택(왼쪽 440px)·결과(오른쪽) 2단.
 - SEO: title·description·keywords·og·twitter·canonical(`https://a01049912497-crypto.github.io/seollal-calc/`)·JSON-LD(`WebApplication` + `FAQPage` 5문항)·파비콘(SVG data URI)·Google/Naver 소유권 확인 메타. `og:image`는 1200×630 커버를 올린 뒤 넣는다.
